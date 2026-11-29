@@ -67,12 +67,24 @@
             margin-bottom: 20px;
         }
 
-        .vk-frame {
+        .dzen-link {
+            display: inline-block;
+            margin-bottom: 30px;
+            font-size: 16px;
+            color: #000;
+            text-decoration: underline;
+        }
+
+        .news-embed {
             background: #fff;
             border: 2px solid #000;
             border-radius: 12px;
             padding: 16px;
-            margin-bottom: 40px;
+            margin-bottom: 24px;
+        }
+
+        .news-embed iframe {
+            max-width: 100%;
         }
 
         .news-item {
@@ -125,10 +137,18 @@
 
     <main class="main">
         <h2>Новости</h2>
-        <p>Свежие новости из нашего сообщества ВКонтакте</p>
+        <p>Свежие публикации из нашего канала в Дзене</p>
+        <p><a class="dzen-link" href="https://dzen.ru/kartonnikitv2dofficial" target="_blank">Наш канал в Дзене →</a></p>
 
-        <div class="vk-frame">
-            <div id="vk_groups"></div>
+        <!-- НОВОСТЬ ИЗ ДЗЕНА: вставьте сюда код встроенного поста.
+             Новость 1: -->
+        <div class="news-embed">
+            <!-- Сюда вставьте код «Поделиться → Встроить» первого поста -->
+        </div>
+
+        <!-- Новость 2: -->
+        <div class="news-embed">
+            <!-- Сюда вставьте код второго поста -->
         </div>
 
         <h2>Последние новости</h2>
@@ -136,7 +156,7 @@
         <!-- Чтобы добавить новость: скопируйте этот блок и замените заголовок, дату и текст -->
         <div class="news-item">
             <h3>Название новости</h3>
-            <p class="news-date">28 ноября 2026</p>
+            <p class="news-date">29 ноября 2026</p>
             <p>Текст новости — напишите здесь, что произошло в проекте.</p>
         </div>
     </main>
@@ -144,12 +164,6 @@
     <footer class="footer">
         <p>&copy; 2026 KartonnikiTV2D. Все права защищены.</p>
     </footer>
-
-    <!-- Виджет ВКонтакте: лента записей сообщества -->
-    <script src="https://vk.com/js/api/openapi.js?169"></script>
-    <script>
-        VK.Widgets.Group("vk_groups", { mode: 2, width: "auto", height: 600 }, "cartonnikiclub");
-    </script>
 
 </body>
 </html>
