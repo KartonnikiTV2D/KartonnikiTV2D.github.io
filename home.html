@@ -6,11 +6,11 @@
     <title>КАРТОННИКИ ТВ 2D — официальный сайт проекта</title>
     <style>
         :root {
-            --cardboard: #f5ede1;       /* Акцентный «картонный» цвет */
-            --dark: #1a1a1a;            /* Глубокий чёрный для фона */
-            --text: #333;               /* Тёмно-серый для текста (нежнее, чем #000) */
-            --accent: #d4a373;         /* Тёплый бежевый для акцентов */
-            --border: #ccc;             /* Цвет тонких линий */
+            --cardboard: #f5ede1;
+            --dark: #1a1a1a;
+            --text: #333;
+            --accent: #d4a373;
+            --border: #ccc;
         }
 
         * {
@@ -26,7 +26,39 @@
             line-height: 1.6;
         }
 
-        /* Шапка */
+        /* ===== СНЕГ ===== */
+        .snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* снег не мешает кликать по кнопкам */
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -40px;
+            color: #fff;
+            text-shadow: 0 0 3px rgba(180, 180, 180, 0.6);
+            animation: fall linear infinite;
+            user-select: none;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) translateX(60px) rotate(360deg);
+                opacity: 0.9;
+            }
+        }
+
+        /* ===== Шапка ===== */
         .header {
             background-color: var(--dark);
             color: #fff;
@@ -36,7 +68,6 @@
             overflow: hidden;
         }
 
-        /* Лёгкий градиент сверху шапки для глубины */
         .header::before {
             content: '';
             position: absolute;
@@ -59,7 +90,7 @@
             font-weight: 300;
         }
 
-        /* Основной блок (эффект листа бумаги) */
+        /* ===== Основной блок ===== */
         .main {
             max-width: 800px;
             margin: 40px auto;
@@ -77,7 +108,7 @@
             color: #444;
         }
 
-        /* Кнопки навигации */
+        /* ===== Кнопки ===== */
         .buttons {
             display: flex;
             justify-content: center;
@@ -112,7 +143,7 @@
             transform: translateY(0);
         }
 
-        /* Разделители */
+        /* ===== Разделители ===== */
         .divider {
             border: none;
             border-top: 1px solid var(--border);
@@ -127,7 +158,13 @@
             color: #333;
         }
 
-        /* Подвал */
+        .section-text a {
+            color: var(--accent);
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        /* ===== Подвал ===== */
         .footer {
             background-color: rgba(0, 0, 0, 0.95);
             color: #fff;
@@ -151,7 +188,6 @@
             margin-bottom: 20px;
         }
 
-        /* Площадки в подвале */
         .socials-title {
             font-size: 14px;
             color: #ccc;
@@ -182,7 +218,7 @@
             transform: scale(1.05);
         }
 
-        /* Адаптивность для мобильных */
+        /* ===== Мобильные ===== */
         @media (max-width: 600px) {
             .header h1 { font-size: 32px; }
             .main { margin: 20px; padding: 20px; }
@@ -192,6 +228,9 @@
     </style>
 </head>
 <body>
+
+    <!-- Снег -->
+    <div class="snow-container" id="snowContainer"></div>
 
     <header class="header">
         <h1>КАРТОННИКИ ТВ 2D</h1>
@@ -205,7 +244,7 @@
             <a class="btn" href="/home/news.html">Новости</a>
             <a class="btn" href="/home/videos.html">Серии</a>
             <a class="btn" href="/home/proecty.html">Проекты</a>
-            <a class="btn" href="https://6max.ru/officialkartonnikiTV2D_MAX">MAX</a>
+            <a class="btn" href="https://6max.ru/officialkartonnikiTV2D_MAX" target="_blank">MAX</a>
             <a class="btn" href="/home/komanda.html">Команда</a>
             <a class="btn" href="/home/help.html">Присоединяйся</a>
         </nav>
@@ -222,7 +261,7 @@
 
         <p class="section-text">
             Если хочешь предложить идею или присоединиться,
-            пиши на почту <a href="mailto:KartonnikiTV2026@yandex.ru" style="color: var(--accent); text-decoration: underline;">KartonnikiTV2026@yandex.ru</a>
+            пиши на почту <a href="mailto:KartonnikiTV2026@yandex.ru">KartonnikiTV2026@yandex.ru</a>
         </p>
     </main>
 
@@ -231,16 +270,47 @@
 
         <nav class="socials">
             <a class="btn" href="https://kartonnikitv2d.github.io/" target="_blank">🌐 Сайт</a>
-            <a class="btn" href="ССЫЛКА_НА_RUTUBE" target="_blank">▶️ Рутуб</a>
+            <a class="btn" href="https://rutube.ru/channel/31795674/" target="_blank">▶️ Рутуб</a>
             <a class="btn" href="https://vk.ru/cartonnikiclub" target="_blank">💬 ВК</a>
             <a class="btn" href="https://dzen.ru/kartonnikitv2dofficial" target="_blank">📰 Дзен</a>
-            <a class="btn" href="ССЫЛКА_НА_YOUTUBE" target="_blank">🎬 Ютуб</a>
-            <a class="btn" href="ССЫЛКА_НА_FANDOM" target="_blank">📚 Fandom</a>
+            <a class="btn" href="https://www.youtube.com/@KartonnikiTV2D" target="_blank">🎬 Ютуб</a>
+            <a class="btn" href="https://kartonniki-tv-2d-official.fandom.com/ru/wiki/%C2%A9_%D0%9A%D0%B0%D1%80%D1%82%D0%BE%D0%BD%D0%BD%D0%B8%D0%BA%D0%B8_TV_2D_%D0%92%D0%B8%D0%BA%D0%B8" target="_blank">📚 Fandom</a>
             <a class="btn" href="https://6max.ru/officialkartonnikiTV2D_MAX" target="_blank">⚡ MAX</a>
         </nav>
 
         <p>&copy; 2026 Картонники TV 2D — Иван Гораньков. Все права защищены.</p>
     </footer>
+
+    <script>
+        // Создаём снежинки
+        const snowContainer = document.getElementById('snowContainer');
+        const FLAKES_COUNT = 40;
+
+        for (let i = 0; i < FLAKES_COUNT; i++) {
+            const flake = document.createElement('div');
+            flake.className = 'snowflake';
+            flake.textContent = '❄';
+
+            // Случайный размер: от 10 до 26 пикселей
+            const size = 10 + Math.random() * 16;
+            flake.style.fontSize = size + 'px';
+
+            // Случайная позиция по горизонтали
+            flake.style.left = Math.random() * 100 + '%';
+
+            // Случайная длительность падения: от 8 до 18 секунд
+            const duration = 8 + Math.random() * 10;
+            flake.style.animationDuration = duration + 's';
+
+            // Случайная задержка, чтобы снежинки не падали «строем»
+            flake.style.animationDelay = -(Math.random() * duration) + 's';
+
+            // Разная прозрачность — создаёт ощущение глубины
+            flake.style.opacity = 0.5 + Math.random() * 0.5;
+
+            snowContainer.appendChild(flake);
+        }
+    </script>
 
 </body>
 </html>
