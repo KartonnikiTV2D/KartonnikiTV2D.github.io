@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поиск — КАРТОННИКИ ТВ 2D</title>
+    <style>
+        :root {
+            --cardboard: #f5ede1;
+            --dark: #1a1a1a;
+            --text: #333;
+            --accent: #d4a373;
+            --border: #ccc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--cardboard);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* ===== СНЕГ ===== */
+        .snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -40px;
+            color: #fff;
+            text-shadow: 0 0 3px rgba(180, 180, 180, 0.6);
+            animation: fall linear infinite;
+            user-select: none;
+        }
+
+        @keyframes fall {
+            0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) translateX(60px) rotate(360deg); opacity: 0.9; }
+        }
+
+        /* ===== Шапка ===== */
+        .header {
+            background-color: var(--dark);
+            color: #fff;
+            text-align: center;
+            padding: 50px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+        }
+
+        .header h1 {
+            font-size: 42px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 18px;
+            color: #ddd;
+            font-weight: 300;
+        }
+
+        /* ===== Основной блок ===== */
+        .main {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 40px 30px;
+            text-align: center;
+            background: #fff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 12px;
+        }
+
+        .search-box {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .search-box input {
+            width: 100%;
+            max-width: 480px;
+            padding: 14px 20px;
+            font-size: 17px;
+            border: 2px solid var(--dark);
+            border-radius: 24px;
+            outline: none;
+            background: #fdfaf5;
+            color: var(--text);
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent);
+        }
+
+        .hint {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 24px;
+        }
+
+        /* ===== Результаты ===== */
+        .result {
+            display: block;
+            text-align: left;
+            background: #fdfaf5;
+            border: 2px solid var(--dark);
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-bottom: 14px;
+            text-decoration: none;
+            color: var(--text);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .result:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            border-color: var(--accent);
+        }
+
+        .result h3 {
+            font-size: 19px;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .result .url {
+            font-size: 13px;
+            color: var(--accent);
+            margin-bottom: 6px;
+            word-break: break-all;
+        }
+
+        .result p {
+            font-size: 15px;
+            color: #555;
+        }
+
+        .nothing {
+            font-size: 17px;
+            color: #777;
+            padding: 20px;
+            display: none;
+        }
+
+        /* ===== Кнопка назад ===== */
+        .back {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            font-size: 16px;
+            text-decoration: none;
+            color: #fff;
+            background-color: var(--dark);
+            border-radius: 24px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background-color: var(--accent);
+            color: var(--dark);
+            transform: translateY(-2px);
+        }
+
+        /* ===== Подвал ===== */
+        .footer {
+            background-color: rgba(0, 0, 0, 0.95);
+            color: #fff;
+            text-align: center;
+            padding: 50px 20px;
+            margin-top: 60px;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+
+        .footer p {
+            color: #aaa;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .socials-title {
+            font-size: 14px;
+            color: #ccc;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .socials {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .socials .btn {
+            padding: 8px 16px;
+            font-size: 13px;
+            border-radius: 8px;
+        }
+
+        .socials .btn:hover {
+            background-color: var(--accent);
+            color: var(--dark);
+        }
+
+        @media (max-width: 600px) {
+            .header h1 { font-size: 32px; }
+            .main { margin: 20px; padding: 20px; }
+            .socials { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="snow-container" id="snowContainer"></div>
+
+    <header class="header">
+        <h1>КАРТОННИКИ ТВ 2D</h1>
+        <p>поиск по сайту</p>
+    </header>
+
+    <div class="back">
+        <a class="btn" href="/">← На главную</a>
+    </div>
+
+    <main class="main">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Что ищем? Например: серии или команда…" autocomplete="off">
+        </div>
+        <p class="hint">Начните вводить — результаты появятся сразу</p>
+
+        <div id="results"></div>
+        <p class="nothing" id="nothing">Ничего не нашлось. Попробуйте другое слово 🙂</p>
+    </main>
+
+    <footer class="footer">
+        <span class="socials-title">Наши площадки</span>
+
+        <nav class="socials">
+            <a class="btn" href="https://kartonnikitv2d.github.io/" target="_blank">🌐 Сайт</a>
+            <a class="btn" href="https://rutube.ru/channel/31795674/" target="_blank">▶️ Рутуб</a>
+            <a class="btn" href="https://vk.ru/cartonnikiclub" target="_blank">💬 ВК</a>
+            <a class="btn" href="https://dzen.ru/kartonnikitv2dofficial" target="_blank">📰 Дзен</a>
+            <a class="btn" href="https://www.youtube.com/@KartonnikiTV2D" target="_blank">🎬 Ютуб</a>
+            <a class="btn" href="https://kartonniki-tv-2d-official.fandom.com/ru/wiki/%C2%A9_%D0%9A%D0%B0%D1%80%D1%82%D0%BE%D0%BD%D0%BD%D0%B8%D0%BA%D0%B8_TV_2D_%D0%92%D0%B8%D0%BA%D0%B8" target="_blank">📚 Fandom</a>
+            <a class="btn" href="https://6max.ru/officialkartonnikiTV2D_MAX" target="_blank">⚡ MAX</a>
+        </nav>
+
+        <p>&copy; 2026 Картонники TV 2D — Иван Гораньков. Все права защищены.</p>
+    </footer>
+
+    <script>
+        // ===== КАТАЛОГ СТРАНИЦ =====
+        // Чтобы добавить страницу в поиск — добавьте объект в этот список.
+        // keywords — слова, по которым страница должна находиться.
+        const PAGES = [
+            {
+                title: 'Главная страница',
+                url: 'https://kartonnikitv2d.github.io/',
+                desc: 'Официальный сайт проекта «Картонники TV 2D»: о проекте, навигация по разделам, почта для связи.',
+                keywords: 'главная home сайт проект картонники тв 2d о проекте начало'
+            },
+            {
+                title: 'Новости',
+                url: 'https://kartonnikitv2d.github.io/home/news.html',
+                desc: 'Последние новости проекта: анонсы серий, события, публикации.',
+                keywords: 'новости news свежее анонсы дзен события обновления'
+            },
+            {
+                title: 'Серии',
+                url: 'https://kartonnikitv2d.github.io/home/videos.html',
+                desc: 'Смотреть серии мультфильма: эпизоды на Рутубе, Дзене и ВК.',
+                keywords: 'серии видео смотреть эпизоды мультик rutube дзен vk выпуски сезон'
+            },
+            {
+                title: 'Проекты',
+                url: 'https://kartonnikitv2d.github.io/home/proecty.html',
+                desc: 'Наши проекты: текущие и будущие работы студии.',
+                keywords: 'проекты proecty работы студия планы разработки'
+            },
+            {
+                title: 'Команда',
+                url: 'https://kartonnikitv2d.github.io/home/komanda.html',
+                desc: 'Наша команда: Иван Гораньков, Ярослава Ясмина, Елизавета, Вячеслав Евстратов.',
+                keywords: 'команда люди участники иван гораньков ярослава ясмина елизавета вячеслав евстратов озвучка сценарист'
+            },
+            {
+                title: 'Присоединяйся',
+                url: 'https://kartonnikitv2d.github.io/home/help.html',
+                desc: 'Как присоединиться к проекту: вакансии команды, контактная почта.',
+                keywords: 'присоединяйся помочь вакансия работа в команде почта контакт ideas идея'
+            },
+            {
+                title: 'Поиск',
+                url: 'https://kartonnikitv2d.github.io/poisk.html',
+                desc: 'Поиск по страницам сайта.',
+                keywords: 'поиск найти search'
+            }
+        ];
+
+        const input = document.getElementById('searchInput');
+        const results = document.getElementById('results');
+        const nothing = document.getElementById('nothing');
+
+        function render(query) {
+            const q = query.trim().toLowerCase();
+            results.innerHTML = '';
+
+            if (!q) {
+                nothing.style.display = 'none';
+                return;
+            }
+
+            const found = PAGES.filter(page =>
+                (page.title + ' ' + page.desc + ' ' + page.keywords).toLowerCase().includes(q)
+            );
+
+            if (found.length === 0) {
+                nothing.style.display = 'block';
+                return;
+            }
+
+            nothing.style.display = 'none';
+            found.forEach(page => {
+                const a = document.createElement('a');
+                a.className = 'result';
+                a.href = page.url;
+                a.innerHTML =
+                    '<h3>' + page.title + '</h3>' +
+                    '<div class="url">' + page.url + '</div>' +
+                    '<p>' + page.desc + '</p>';
+                results.appendChild(a);
+            });
+        }
+
+        input.addEventListener('input', () => render(input.value));
+
+        // ===== СНЕГ =====
+        const snowContainer = document.getElementById('snowContainer');
+        const FLAKES_COUNT = 40;
+
+        for (let i = 0; i < FLAKES_COUNT; i++) {
+            const flake = document.createElement('div');
+            flake.className = 'snowflake';
+            flake.textContent = '❄';
+            flake.style.fontSize = (10 + Math.random() * 16) + 'px';
+            flake.style.left = Math.random() * 100 + '%';
+            const duration = 8 + Math.random() * 10;
+            flake.style.animationDuration = duration + 's';
+            flake.style.animationDelay = -(Math.random() * duration) + 's';
+            flake.style.opacity = 0.5 + Math.random() * 0.5;
+            snowContainer.appendChild(flake);
+        }
+    </script>
+
+</body>
+</html>
