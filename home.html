@@ -33,7 +33,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            pointer-events: none; /* снег не мешает кликать по кнопкам */
+            pointer-events: none;
             z-index: 9999;
             overflow: hidden;
         }
@@ -63,7 +63,7 @@
             background-color: var(--dark);
             color: #fff;
             text-align: center;
-            padding: 50px 20px;
+            padding: 55px 20px;
             position: relative;
             overflow: hidden;
         }
@@ -100,12 +100,72 @@
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
             border-radius: 12px;
             position: relative;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to   { opacity: 1; transform: translateY(0); }
         }
 
         .description {
             font-size: 20px;
             margin-bottom: 30px;
             color: #444;
+        }
+
+        /* ===== Поиск на главной ===== */
+        .search-box {
+            margin-bottom: 35px;
+        }
+
+        .search-box form {
+            display: flex;
+            justify-content: center;
+        }
+
+        .search-box input {
+            width: 100%;
+            max-width: 480px;
+            padding: 14px 20px;
+            font-size: 17px;
+            border: 2px solid var(--dark);
+            border-radius: 24px;
+            outline: none;
+            background: #fdfaf5;
+            color: var(--text);
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent);
+        }
+
+        /* ===== Новогодний счётчик ===== */
+        .newyear {
+            background: #fdfaf5;
+            border: 2px solid var(--accent);
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-bottom: 35px;
+        }
+
+        .newyear .ny-title {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #999;
+            margin-bottom: 8px;
+        }
+
+        .newyear .ny-timer {
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .newyear .ny-timer span {
+            color: var(--accent);
         }
 
         /* ===== Кнопки ===== */
@@ -149,7 +209,6 @@
             border-top: 1px solid var(--border);
             margin: 30px auto;
             width: 70%;
-            background: transparent;
         }
 
         .section-text {
@@ -158,10 +217,56 @@
             color: #333;
         }
 
-        .section-text a {
-            color: var(--accent);
-            text-decoration: underline;
-            font-weight: 600;
+        .section-title {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #999;
+            margin: 10px 0 20px;
+        }
+
+        /* ===== Карточки площадок ===== */
+        .platforms {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .platform {
+            display: block;
+            width: 150px;
+            padding: 18px 12px;
+            background: #fdfaf5;
+            border: 2px solid var(--dark);
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .platform:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+        }
+
+        .platform .icon {
+            font-size: 30px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .platform .name {
+            font-weight: 700;
+            color: var(--dark);
+            display: block;
+        }
+
+        .platform .hint {
+            font-size: 12px;
+            color: #888;
         }
 
         /* ===== Подвал ===== */
@@ -224,6 +329,8 @@
             .main { margin: 20px; padding: 20px; }
             .buttons, .socials { flex-direction: column; align-items: center; }
             .btn { width: 100%; max-width: 300px; text-align: center; }
+            .platform { width: 100%; max-width: 300px; }
+            .newyear .ny-timer { font-size: 22px; }
         }
     </style>
 </head>
@@ -240,21 +347,34 @@
     <main class="main">
         <p class="description">Наш проект создан для вас. Мы очень стараемся, чтобы каждый кадр был как кусочек картона — тёплый и родной.</p>
 
+        <!-- Поиск -->
+        <div class="search-box">
+            <form action="/poisk.html" method="get">
+                <input type="text" name="q" placeholder="🔍 Поиск по сайту…" autocomplete="off">
+            </form>
+        </div>
+
+        <!-- Новогодний счётчик -->
+        <div class="newyear">
+            <div class="ny-title" id="nyTitle">До Нового года осталось</div>
+            <div class="ny-timer" id="nyTimer"></div>
+        </div>
+
+        <!-- Навигация -->
         <nav class="buttons">
             <a class="btn" href="/home/news.html">Новости</a>
             <a class="btn" href="/home/videos.html">Серии</a>
             <a class="btn" href="/home/proecty.html">Проекты</a>
-            <a class="btn" href="https://6max.ru/officialkartonnikiTV2D_MAX" target="_blank">MAX</a>
             <a class="btn" href="/home/komanda.html">Команда</a>
             <a class="btn" href="/home/help.html">Присоединяйся</a>
+            <a class="btn" href="/poisk.html">🔍 Поиск</a>
         </nav>
 
         <hr class="divider">
 
         <p class="section-text">
             Картонный остров — прекрасный остров, на котором живут 10 весёлых жителей:
-            Смайли, Руна и другие!<br>
-            Смотрите серии на RUTUBE, Dzen и VK!
+            Смайли, Руна и другие!
         </p>
 
         <hr class="divider">
@@ -263,6 +383,48 @@
             Если хочешь предложить идею или присоединиться,
             пиши на почту <a href="mailto:KartonnikiTV2026@yandex.ru">KartonnikiTV2026@yandex.ru</a>
         </p>
+
+        <hr class="divider">
+
+        <p class="section-title">Смотри нас и общайся с нами</p>
+
+        <div class="platforms">
+            <a class="platform" href="https://rutube.ru/channel/31795674/" target="_blank">
+                <span class="icon">▶️</span>
+                <span class="name">Рутуб</span>
+                <span class="hint">серии и анонсы</span>
+            </a>
+            <a class="platform" href="https://dzen.ru/kartonnikitv2dofficial" target="_blank">
+                <span class="icon">📰</span>
+                <span class="name">Дзен</span>
+                <span class="hint">новости и посты</span>
+            </a>
+            <a class="platform" href="https://vk.ru/cartonnikiclub" target="_blank">
+                <span class="icon">💬</span>
+                <span class="name">ВК</span>
+                <span class="hint">сообщество</span>
+            </a>
+            <a class="platform" href="https://www.youtube.com/@KartonnikiTV2D" target="_blank">
+                <span class="icon">🎬</span>
+                <span class="name">Ютуб</span>
+                <span class="hint">видео канала</span>
+            </a>
+            <a class="platform" href="https://chat.whatsapp.com/FsYaMWrlUCzK6JWGgBqP1A" target="_blank">
+                <span class="icon">💬</span>
+                <span class="name">WhatsApp</span>
+                <span class="hint">чат с командой и зрителями</span>
+            </a>
+            <a class="platform" href="https://kartonniki-tv-2d-official.fandom.com/ru/wiki/%C2%A9_%D0%9A%D0%B0%D1%80%D1%82%D0%BE%D0%BD%D0%BD%D0%B8%D0%BA%D0%B8_TV_2D_%D0%92%D0%B8%D0%BA%D0%B8" target="_blank">
+                <span class="icon">📚</span>
+                <span class="name">Fandom</span>
+                <span class="hint">вики проекта</span>
+            </a>
+            <a class="platform" href="https://6max.ru/officialkartonnikiTV2D_MAX" target="_blank">
+                <span class="icon">⚡</span>
+                <span class="name">MAX</span>
+                <span class="hint">наш канал</span>
+            </a>
+        </div>
     </main>
 
     <footer class="footer">
@@ -274,6 +436,7 @@
             <a class="btn" href="https://vk.ru/cartonnikiclub" target="_blank">💬 ВК</a>
             <a class="btn" href="https://dzen.ru/kartonnikitv2dofficial" target="_blank">📰 Дзен</a>
             <a class="btn" href="https://www.youtube.com/@KartonnikiTV2D" target="_blank">🎬 Ютуб</a>
+            <a class="btn" href="https://chat.whatsapp.com/FsYaMWrlUCzK6JWGgBqP1A" target="_blank">💬 WhatsApp</a>
             <a class="btn" href="https://kartonniki-tv-2d-official.fandom.com/ru/wiki/%C2%A9_%D0%9A%D0%B0%D1%80%D1%82%D0%BE%D0%BD%D0%BD%D0%B8%D0%BA%D0%B8_TV_2D_%D0%92%D0%B8%D0%BA%D0%B8" target="_blank">📚 Fandom</a>
             <a class="btn" href="https://6max.ru/officialkartonnikiTV2D_MAX" target="_blank">⚡ MAX</a>
         </nav>
@@ -282,7 +445,7 @@
     </footer>
 
     <script>
-        // Создаём снежинки
+        // ===== СНЕЖИНКИ =====
         const snowContainer = document.getElementById('snowContainer');
         const FLAKES_COUNT = 40;
 
@@ -290,26 +453,43 @@
             const flake = document.createElement('div');
             flake.className = 'snowflake';
             flake.textContent = '❄';
-
-            // Случайный размер: от 10 до 26 пикселей
-            const size = 10 + Math.random() * 16;
-            flake.style.fontSize = size + 'px';
-
-            // Случайная позиция по горизонтали
+            flake.style.fontSize = (10 + Math.random() * 16) + 'px';
             flake.style.left = Math.random() * 100 + '%';
-
-            // Случайная длительность падения: от 8 до 18 секунд
             const duration = 8 + Math.random() * 10;
             flake.style.animationDuration = duration + 's';
-
-            // Случайная задержка, чтобы снежинки не падали «строем»
             flake.style.animationDelay = -(Math.random() * duration) + 's';
-
-            // Разная прозрачность — создаёт ощущение глубины
             flake.style.opacity = 0.5 + Math.random() * 0.5;
-
             snowContainer.appendChild(flake);
         }
+
+        // ===== НОВОГОДНИЙ СЧЁТЧИК =====
+        const nyTitle = document.getElementById('nyTitle');
+        const nyTimer = document.getElementById('nyTimer');
+        const NEW_YEAR = new Date(2027, 0, 1, 0, 0, 0);
+
+        function updateCountdown() {
+            const now = new Date();
+            const diff = NEW_YEAR - now;
+
+            if (diff <= 0) {
+                nyTitle.textContent = 'С Новым 2027 годом!';
+                nyTimer.innerHTML = '🎄 Счастья Картонному острову! 🎄';
+                clearInterval(nyInterval);
+                return;
+            }
+
+            const days = Math.floor(diff / 86400000);
+            const hours = Math.floor(diff / 3600000) % 24;
+            const minutes = Math.floor(diff / 60000) % 60;
+
+            nyTimer.innerHTML =
+                days + ' <span>дн.</span> ' +
+                hours + ' <span>ч.</span> ' +
+                minutes + ' <span>мин.</span>';
+        }
+
+        const nyInterval = setInterval(updateCountdown, 1000);
+        updateCountdown();
     </script>
 
 </body>
