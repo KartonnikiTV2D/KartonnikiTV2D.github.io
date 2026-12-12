@@ -106,6 +106,14 @@
             position: relative;
         }
 
+        .error-image {
+            display: block;
+            margin: 0 auto 20px;
+            max-width: 380px;
+            width: 85%;
+            height: auto;
+        }
+
         .error-code {
             font-size: 90px;
             font-weight: bold;
@@ -189,6 +197,7 @@
             .header h1 { font-size: 32px; }
             .main { margin: 20px; padding: 20px; }
             .error-code { font-size: 64px; }
+            .error-image { max-width: 300px; }
         }
     </style>
 </head>
@@ -203,9 +212,10 @@
     </header>
 
     <main class="main">
+        <img class="error-image" src="404.png" alt="Страница не найдена">
         <div class="error-code">404</div>
-        <h2>Такой страницы нет</h2>
-        <p>Похоже, вы перешли по несуществующему адресу или страница переехала. Не беда — всё нужное живёт на главной.</p>
+        <h2>Кажется, этот лист картона потерялся</h2>
+        <p>Такой страницы на сайте нет — возможно, она переехала или ещё не склеена. Зато всё самое интересное уже ждёт вас на главной.</p>
         <p class="redirect-note">Через 5 секунд вы автоматически вернётесь на главную…</p>
 
         <a class="btn" href="/">← На главную</a>
