@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>418 — Я чайник! — КАРТОННИКИ ТВ 2D</title>
+  <style>
+    :root {
+      --cardboard: #f5ede1;
+      --dark: #1a1a1a;
+      --border: #c5c0b0;
+      --accent: #b5651d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      background-color: var(--cardboard);
+      color: var(--dark);
+      font-family: Arial, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(0,0,0,0.02) 0 12px, transparent 12px 24px);
+    }
+    .card {
+      background: #fff;
+      border: 3px solid var(--border);
+      box-shadow: 10px 10px 0 rgba(0,0,0,0.15);
+      max-width: 520px;
+      width: 100%;
+      padding: 36px 28px;
+      text-align: center;
+      border-radius: 6px;
+    }
+    .code {
+      font-size: 64px;
+      font-weight: bold;
+      color: var(--accent);
+      margin: 0;
+      letter-spacing: 2px;
+    }
+    .code small {
+      font-size: 18px;
+      color: var(--dark);
+      display: block;
+      margin-top: 4px;
+    }
+    img.teapot {
+      max-width: 220px;
+      width: 60%;
+      margin: 20px auto 10px;
+      display: block;
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      padding: 6px;
+      background: var(--cardboard);
+    }
+    h1 {
+      font-size: 24px;
+      margin: 10px 0 14px;
+    }
+    p {
+      line-height: 1.6;
+      margin: 0 0 12px;
+      font-size: 16px;
+    }
+    .hint {
+      font-size: 14px;
+      color: #6b6355;
+      font-style: italic;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 12px 26px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      border: 2px solid var(--dark);
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+      font-weight: bold;
+      border-radius: 4px;
+      transition: transform 0.1s;
+    }
+    .btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 rgba(0,0,0,0.2);
+    }
+    footer {
+      margin-top: 18px;
+      font-size: 13px;
+      color: #6b6355;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p class="code">418<small>I'm a teapot — Я чайник!</small></p>
+
+    <img src="418.png" alt="Картонный чайник 418" class="teapot">
+
+    <h1>Сервер занят — он заваривает чай ☕</h1>
+    <p>Вы попали на самую «пушистую» ошибку интернета.
+       Код 418 означает: «я — чайник», и по стандарту чайник не может сварить кофе.
+       Наш картонный чайник пытается изо всех сил!</p>
+
+    <p class="hint">Подсказка: если искали какой-то раздел сайта —
+       он, возможно, ещё не заварился. Попробуйте вернуться на главную.</p>
+
+    <a href="/" class="btn">Вернуться на главную</a>
+  </main>
+
+  <footer>© КАРТОННИКИ ТВ 2D — ошибка 418 в картонном стиле</footer>
+</body>
+</html>
