@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проекты — КАРТОННИКИ ТВ 2D</title>
+    <style>
+        :root {
+            --cardboard: #f5ede1;
+            --dark: #1a1a1a;
+            --text: #333;
+            --accent: #d4a373;
+            --border: #ccc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--cardboard);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* ===== СНЕГ ===== */
+        .snow-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+        .snowflake {
+            position: absolute;
+            top: -40px;
+            color: #fff;
+            text-shadow: 0 0 3px rgba(180, 180, 180, 0.6);
+            animation: fall linear infinite;
+            user-select: none;
+        }
+        @keyframes fall {
+            0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) translateX(60px) rotate(360deg); opacity: 0.9; }
+        }
+
+        /* ===== Шапка ===== */
+        .header {
+            background-color: var(--dark);
+            color: #fff;
+            text-align: center;
+            padding: 50px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+        }
+        .header h1 {
+            font-size: 42px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .header p {
+            font-size: 18px;
+            color: #ddd;
+            font-weight: 300;
+        }
+
+        /* ===== Кнопка ===== */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            font-size: 16px;
+            text-decoration: none;
+            color: #fff;
+            background-color: var(--dark);
+            border-radius: 24px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn:hover {
+            background-color: var(--accent);
+            color: var(--dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        .btn:active { transform: translateY(0); }
+
+        /* ===== Основной блок ===== */
+        .main {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 40px 30px;
+            text-align: center;
+            background: #fff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            animation: fadeUp 0.6s ease both;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .main h2 {
+            font-size: 30px;
+            margin-bottom: 20px;
+            color: var(--dark);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* ===== Карточки проектов ===== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .project-card {
+            background: #fdfaf5;
+            border: 2px solid var(--dark);
+            border-radius: 12px;
+            padding: 28px 20px;
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .project-date {
+            font-size: 14px;
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .project-title {
+            font-size: 22px;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+        .project-desc {
+            font-size: 17px;
+            color: #444;
+        }
+
+        /* ===== Блок новостей ===== */
+        .news-callout {
+            margin-top: 45px;
+            padding: 30px;
+            background: var(--accent);
+            color: var(--dark);
+            border-radius: 12px;
+            border: 2px dashed var(--dark);
+        }
+        .news-callout h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .news-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .news-links .btn {
+            padding: 10px 22px;
+            font-size: 15px;
+        }
+
+        /* ===== Подвал ===== */
+        .footer {
+            background-color: rgba(0, 0, 0, 0.95);
+            color: #fff;
+            text-align: center;
+            padding: 50px 20px;
+            margin-top: 60px;
+            position: relative;
+        }
+        .footer::before {
+            content: '';
+            position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+        .footer p { color: #aaa; font-size: 14px; margin-bottom: 20px; }
+
+        @media (min-width: 768px) {
+            .projects-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Снег -->
+    <div class="snow-container" id="snowContainer"></div>
+
+    <header class="header">
+        <h1>КАРТОННИКИ ТВ 2D</h1>
+        <p>наши проекты и планы</p>
+    </header>
+
+    <div style="text-align:center; margin-top:20px;">
+        <a class="btn" href="/">← На главную</a>
+    </div>
+
+    <main class="main">
+        <h2>Проекты</h2>
+        <p style="color:#666;">Ближайшие планы и важные события проекта «Картонники TV 2D».</p>
+
+        <div class="projects-grid">
+            <!-- Проект 1 -->
+            <div class="project-card">
+                <span class="project-date">2026–2027</span>
+                <h3 class="project-title">Запуск первых серий</h3>
+                <p class="project-desc">Мы готовим к выходу первые мини-серии мультфильма. Следите за анонсами — скоро покажем первые кадры!</p>
+            </div>
+
+            <!-- Проект 2 -->
+            <div class="project-card">
+                <span class="project-date">2027</span>
+                <h3 class="project-title">Выступление на конференции «Истоки»</h3>
+                <p class="project-desc">Команда проекта представит проект на крупной отраслевой конференции и расскажет о создании мультфильма и работе над вселенной «Картонников».</p>
+            </div>
+        </div>
+
+        <!-- Блок новостей -->
+        <div class="news-callout">
+            <h3>Следите за новостями!</h3>
+            <p style="margin-bottom:15px;">Чтобы не пропустить анонсы и важные обновления, подписывайтесь на наши каналы:</p>
+            <div class="news-links">
+                <a class="btn" href="https://m.dzen.ru/kartonnikitv2dofficial" target="_blank" rel="noopener noreferrer">📰 Дзен</a>
+                <a class="btn" href="https://m.vk.ru/cartonnikiclub" target="_blank" rel="noopener noreferrer">💬 ВКонтакте</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Картонники TV 2D — Иван Гораньков. Все права защищены.</p>
+    </footer>
+
+    <script>
+        // Генерация снежинок
+        const snowContainer = document.getElementById('snowContainer');
+        const FLAKES_COUNT = 40;
+
+        for (let i = 0; i < FLAKES_COUNT; i++) {
+            const flake = document.createElement('div');
+            flake.className = 'snowflake';
+            flake.textContent = '❄';
+            flake.style.fontSize = (10 + Math.random() * 16) + 'px';
+            flake.style.left = Math.random() * 100 + '%';
+            const duration = 8 + Math.random() * 10;
+            flake.style.animationDuration = duration + 's';
+            flake.style.animationDelay = -(Math.random() * duration) + 's';
+            flake.style.opacity = 0.5 + Math.random() * 0.5;
+            snowContainer.appendChild(flake);
+        }
+    </script>
+</body>
+</html>
