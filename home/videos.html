@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>503 — На ремонте — КАРТОННИКИ ТВ 2D</title>
+  <style>
+    :root {
+      --cardboard: #f5ede1;
+      --dark: #1a1a1a;
+      --border: #c5c0b0;
+      --accent: #b5651d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      background-color: var(--cardboard);
+      color: var(--dark);
+      font-family: Arial, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: #fff;
+      border: 3px solid var(--border);
+      box-shadow: 10px 10px 0 rgba(0,0,0,0.15);
+      max-width: 460px;
+      width: 100%;
+      padding: 34px 24px;
+      text-align: center;
+      border-radius: 6px;
+    }
+    .code {
+      font-size: 60px;
+      font-weight: bold;
+      color: var(--accent);
+      margin: 0;
+    }
+    img {
+      max-width: 200px;
+      width: 60%;
+      margin: 18px auto;
+      display: block;
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      padding: 6px;
+      background: var(--cardboard);
+    }
+    h1 { font-size: 22px; margin: 0 0 8px; }
+    p { margin: 0 0 18px; font-size: 15px; color: #6b6355; }
+    .btn {
+      display: inline-block;
+      padding: 12px 26px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      border: 2px solid var(--dark);
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+      font-weight: bold;
+      border-radius: 4px;
+      transition: transform 0.1s;
+    }
+    .btn:hover { transform: translate(-2px, -2px); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p class="code">503</p>
+    <img src="503.png" alt="Картонный ремонт 503">
+    <h1>Страница на ремонте 🛠</h1>
+    <p>Скоро починим и вернёмся!</p>
+    <a href="/" class="btn">На главную</a>
+  </main>
+</body>
+</html>
