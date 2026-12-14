@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Секретное письмо — КАРТОННИКИ ТВ 2D</title>
+    <meta name="robots" content="noindex, nofollow">
+
+    <style>
+        :root {
+            --cardboard: #f5ede1;
+            --dark: #1a1a1a;
+            --text: #333;
+            --accent: #d4a373;
+            --border: #ccc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--cardboard);
+            color: var(--text);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ===== Шапка ===== */
+        .header {
+            background-color: var(--dark);
+            color: #fff;
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+        }
+
+        .header h1 {
+            font-size: 36px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 16px;
+            color: #ddd;
+            font-weight: 300;
+        }
+
+        /* ===== Письмо ===== */
+        .letter {
+            max-width: 640px;
+            margin: 40px auto;
+            padding: 40px 36px;
+            background: #fffdf7;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+            position: relative;
+        }
+
+        /* след от скотча по углам — картонная атмосфера */
+        .letter::before,
+        .letter::after {
+            content: '';
+            position: absolute;
+            width: 90px;
+            height: 26px;
+            background: rgba(212, 163, 115, 0.35);
+            transform: rotate(-4deg);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .letter::before {
+            top: -13px;
+            left: 30px;
+        }
+
+        .letter::after {
+            bottom: -13px;
+            right: 30px;
+            transform: rotate(3deg);
+        }
+
+        .letter h2 {
+            font-size: 26px;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+
+        .letter p {
+            font-size: 17px;
+            margin-bottom: 16px;
+        }
+
+        .signature {
+            text-align: right;
+            font-style: italic;
+            color: #777;
+            margin-top: 24px;
+        }
+
+        /* ===== Секретный код ===== */
+        .code-box {
+            margin: 28px 0 8px;
+            padding: 18px 20px;
+            background: var(--dark);
+            color: var(--accent);
+            border-radius: 10px;
+            text-align: center;
+            font-size: 30px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            box-shadow: inset 0 0 12px rgba(0,0,0,0.6);
+            user-select: all; /* код удобно выделить одним кликом */
+        }
+
+        .code-note {
+            font-size: 13px;
+            color: #888;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        /* ===== Кнопки ===== */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            font-size: 16px;
+            text-decoration: none;
+            color: #fff;
+            background-color: var(--dark);
+            border-radius: 24px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 20px 6px 0;
+        }
+
+        .btn:hover {
+            background-color: var(--accent);
+            color: var(--dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .buttons {
+            text-align: center;
+        }
+
+        /* ===== Подвал ===== */
+        .footer {
+            background-color: rgba(0, 0, 0, 0.95);
+            color: #fff;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: auto;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+
+        .footer p {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* ===== Мобильные ===== */
+        @media (max-width: 600px) {
+            .header h1 { font-size: 26px; }
+            .letter { margin: 20px; padding: 26px 20px; }
+            .code-box { font-size: 22px; letter-spacing: 2px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1>КАРТОННИКИ ТВ 2D</h1>
+        <p>секретный раздел</p>
+    </header>
+
+    <main class="letter">
+        <h2>Письмо от Смайли</h2>
+        <p>Привет, любопытный!</p>
+        <p>Если ты читаешь это письмо — значит, ты нашёл кнопку с буквой «а» на самой настоящей странице 404. Поздравляю, не каждый добирается до забытых уголков картонного мира!</p>
+        <p>Я оставил тебе <b>личный секретный код</b>. Он выдаётся один раз и навсегда — больше такого же никто не получит. Ну, почти никто.</p>
+        <p>Сохрани его. Пока — просто сохрани. Зачем он? Это уже следующая глава истории…</p>
+
+        <div class="code-box" id="secretCode">ЗАГРУЗКА…</div>
+        <p class="code-note">Этот код закреплён за тобой. Он не изменится, даже если ты вернёшься через год.</p>
+
+        <p class="signature">— Смайли 📦</p>
+
+        <div class="buttons">
+            <a class="btn" href="https://kartonnikitv2d.github.io/">← На главную</a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Картонники TV 2D — Иван Гораньков. Все права защищены.</p>
+    </footer>
+
+    <script>
+        // Список секретных кодов
+        const CODES = [
+            'Karton-5627go',
+            'Karton-4637up',
+            'Karton-4326do',
+            'Karton-8456nn',
+            'Karton-3451ma',
+            'Karton-3234ru',
+            'Karton-2426re',
+            'Karton-3466we',
+            'Karton-2027ny',
+            'Karton-3746qk'
+        ];
+
+        const STORAGE_KEY = 'kartonnikitv_secret_code';
+        const codeElement = document.getElementById('secretCode');
+
+        function showCode(code) {
+            // Печатаем код по одной букве — эффект «печати»
+            let i = 0;
+            codeElement.textContent = '';
+            const timer = setInterval(() => {
+                codeElement.textContent += code[i];
+                i++;
+                if (i >= code.length) clearInterval(timer);
+            }, 90);
+        }
+
+        // Если код уже выдавался — показываем тот же самый
+        let assignedCode = localStorage.getItem(STORAGE_KEY);
+
+        if (!assignedCode) {
+            // Первый визит: выдаём случайный код из списка и запоминаем
+            assignedCode = CODES[Math.floor(Math.random() * CODES.length)];
+            localStorage.setItem(STORAGE_KEY, assignedCode);
+        }
+
+        // Небольшая пауза перед «печатью», чтобы страница успела открыться
+        setTimeout(() => showCode(assignedCode), 500);
+    </script>
+
+</body>
+</html>
