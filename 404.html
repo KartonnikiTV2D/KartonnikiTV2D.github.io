@@ -62,6 +62,32 @@
             }
         }
 
+        /* ===== Пасхалка — случайная кнопка ===== */
+        .easter-btn {
+            position: fixed;
+            width: 34px;
+            height: 34px;
+            background-color: #000;
+            color: #fff;
+            border-radius: 50%;
+            font-size: 18px;
+            font-weight: bold;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            user-select: none;
+            z-index: 10000;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+            transition: transform 0.2s ease;
+        }
+
+        .easter-btn:hover {
+            transform: scale(1.25);
+            background-color: #222;
+        }
+
         /* ===== Шапка ===== */
         .header {
             background-color: var(--dark);
@@ -203,6 +229,9 @@
 </head>
 <body>
 
+    <!-- Пасхалка: маленькая чёрная кнопка в случайном месте -->
+    <a class="easter-btn" id="easterBtn" href="https://kartonnikitv2d.github.io/scr/paschalka404" title="Что это?..">а</a>
+
     <!-- Снег -->
     <div class="snow-container" id="snowContainer"></div>
 
@@ -247,6 +276,17 @@
 
             snowContainer.appendChild(flake);
         }
+
+        // Пасхалка: размещаем кнопку в случайном месте экрана
+        const easterBtn = document.getElementById('easterBtn');
+        const BTN_SIZE = 34;   // размер кнопки
+        const MARGIN = 12;     // отступ от краёв экрана
+
+        const randomX = Math.random() * (window.innerWidth - BTN_SIZE - MARGIN * 2) + MARGIN;
+        const randomY = Math.random() * (window.innerHeight - BTN_SIZE - MARGIN * 2) + MARGIN;
+
+        easterBtn.style.left = randomX + 'px';
+        easterBtn.style.top = randomY + 'px';
     </script>
 
 </body>
