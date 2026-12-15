@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лоби — Майнкрафт | КартонникиТВ 2D</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: "Segoe UI", Arial, sans-serif;
+    /* картонный фон */
+    background-color: #d2a56a;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(255,255,255,.08) 0 2px, transparent 3px),
+      radial-gradient(circle at 70% 60%, rgba(120,80,30,.15) 0 2px, transparent 3px),
+      radial-gradient(circle at 45% 80%, rgba(255,255,255,.07) 0 2px, transparent 3px),
+      linear-gradient(180deg, #d8ae73 0%, #c99a5c 100%);
+    background-size: 60px 60px, 90px 90px, 120px 120px, cover;
+    padding: 20px;
+  }
+
+  .logo {
+    font-size: clamp(28px, 6vw, 48px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #4a2f14;
+    text-shadow: 2px 2px 0 #f3d9a4, 4px 4px 0 rgba(0,0,0,.25);
+    margin-bottom: 6px;
+    text-align: center;
+  }
+
+  .subtitle {
+    color: #5d3f1d;
+    font-size: clamp(14px, 2.5vw, 18px);
+    margin-bottom: 32px;
+    text-align: center;
+  }
+
+  .menu {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: min(420px, 90vw);
+  }
+
+  /* кнопка-картонная табличка */
+  .btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    padding: 16px 24px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #3c2610;
+    background: linear-gradient(180deg, #f0d193 0%, #dcb271 100%);
+    border: 3px solid #6b4a22;
+    border-radius: 10px;
+    box-shadow: 0 5px 0 #6b4a22, 0 8px 14px rgba(0,0,0,.3);
+    transition: transform .1s, box-shadow .1s;
+  }
+
+  .btn:hover {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #6b4a22, 0 5px 8px rgba(0,0,0,.3);
+    background: linear-gradient(180deg, #f7dda2 0%, #e4bc7c 100%);
+  }
+
+  .btn:active {
+    transform: translateY(5px);
+    box-shadow: 0 0 0 #6b4a22, 0 2px 5px rgba(0,0,0,.3);
+  }
+
+  /* маленький значок блока на кнопке */
+  .btn .cube {
+    display: inline-block;
+    width: 14px; height: 14px;
+    margin-right: 10px;
+    background: #7a5c33;
+    border: 2px solid #4a331a;
+    vertical-align: middle;
+  }
+
+  footer {
+    margin-top: 40px;
+    color: #6b4a22;
+    font-size: 13px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+  <div class="logo">⛏️ МАЙНКРАФТ — ЛОБИ</div>
+  <p class="subtitle">Выбери версию игры</p>
+
+  <nav class="menu">
+    <a class="btn" href="../mc/1.html"><span class="cube"></span>0.1 Stone of Happiness</a>
+    <a class="btn" href="../mc/2.html"><span class="cube"></span>0.3 Iron Age</a>
+    <a class="btn" href="../mc/3.html"><span class="cube"></span>0.6 Diamond Cave</a>
+    <a class="btn" href="../mc/4.html"><span class="cube"></span>0.7 Copper Horseman</a>
+  </nav>
+
+  <footer>© КартонникиТВ 2D</footer>
+
+</body>
+</html>
