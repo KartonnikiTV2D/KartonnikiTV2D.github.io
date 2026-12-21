@@ -33,8 +33,10 @@
           #4a4a4a 79%,  #4a4a4a 92%,
           #2e2e2e 92%,  #1d1d1d 100%);
       background-size: 70px 70px, 110px 110px, 90px 90px, cover;
+      background-attachment: fixed;
       image-rendering: pixelated;
       padding: 40px 20px 60px;
+      overflow-x: hidden;
     }
 
     /* Пиксельные облака в небе */
@@ -147,6 +149,20 @@
       box-shadow: inset -3px -3px 0 #b8d8f0, inset 3px 3px 0 #ffffff;
     }
 
+    /* Кнопка sr0.1 — ледяная */
+    .btn.ice {
+      background: linear-gradient(180deg, #7fc4e8 0%, #4a9cc8 100%);
+      box-shadow: inset 0 3px 0 #b8e4f7, inset 0 -4px 0 #2a6a8f, 0 5px 0 #1a1a1a;
+    }
+    .btn.ice:hover {
+      background: linear-gradient(180deg, #9ad6f2 0%, #5aaed8 100%);
+      box-shadow: inset 0 3px 0 #d0f0fc, inset 0 -4px 0 #3a7aa0, 0 5px 0 #1a1a1a;
+    }
+    .btn.ice .cube {
+      background: #f4fcff;
+      box-shadow: inset -3px -3px 0 #b8d8f0, inset 3px 3px 0 #ffffff;
+    }
+
     .news {
       width: min(560px, 92vw);
       margin-top: 40px;
@@ -192,6 +208,21 @@
       vertical-align: middle;
     }
 
+    /* Блок новостей sr0.1 — ледяная палитра */
+    .news.ice {
+      background: linear-gradient(180deg, #3a5a78 0%, #2c4560 100%);
+      box-shadow: inset 0 3px 0 #5a80a0, inset 0 -4px 0 #1c2e40, 0 6px 0 #1a1a1a;
+    }
+    .news.ice h2 {
+      color: #b8e4ff;
+      text-shadow: 2px 2px 0 #0a1a2a;
+    }
+    .news.ice li { border-bottom: 2px solid #1c2e40; }
+    .news.ice .cube {
+      background: #ffffff;
+      box-shadow: inset -2px -2px 0 #b8d8f0, inset 2px 2px 0 #ffffff;
+    }
+
     footer {
       margin-top: 44px;
       color: #d8d8d8;
@@ -204,6 +235,53 @@
       position: relative;
       z-index: 2;
     }
+
+    /* Снежинки */
+    .flake {
+      position: fixed;
+      top: -30px;
+      color: #ffffff;
+      text-shadow: 0 0 4px rgba(255,255,255,.6);
+      pointer-events: none;
+      z-index: 1;
+      animation-name: fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+    @keyframes fall {
+      0%   { transform: translate(0, -10vh) rotate(0deg); }
+      100% { transform: translate(var(--drift), 110vh) rotate(360deg); }
+    }
+
+    /* Сугробы по нижнему краю */
+    .drifts {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      height: 26px;
+      z-index: 3;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 8%  100%, #ffffff 0 14px, transparent 15px),
+        radial-gradient(circle at 22% 100%, #ffffff 0 18px, transparent 19px),
+        radial-gradient(circle at 37% 100%, #ffffff 0 13px, transparent 14px),
+        radial-gradient(circle at 51% 100%, #ffffff 0 19px, transparent 20px),
+        radial-gradient(circle at 66% 100%, #ffffff 0 14px, transparent 15px),
+        radial-gradient(circle at 81% 100%, #ffffff 0 18px, transparent 19px),
+        radial-gradient(circle at 95% 100%, #ffffff 0 13px, transparent 14px),
+        linear-gradient(180deg, transparent 0 8px, #ffffff 8px);
+      opacity: .92;
+    }
+    .drifts::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -4px;
+      height: 12px;
+      background:
+        radial-gradient(circle at 15% 100%, #e4f0fa 0 16px, transparent 17px),
+        radial-gradient(circle at 44% 100%, #e4f0fa 0 15px, transparent 16px),
+        radial-gradient(circle at 73% 100%, #e4f0fa 0 17px, transparent 18px),
+        linear-gradient(180deg, transparent 0 4px, #e4f0fa 4px);
+    }
   </style>
 </head>
 <body>
@@ -213,16 +291,31 @@
   <div class="cloud c3"></div>
   <div class="sun"></div>
 
+  <div class="drifts"></div>
+
   <div class="logo">⛏MINICRAFT</div>
   <p class="subtitle">Выбери версию игры</p>
 
   <nav class="menu">
+    <a class="btn ice" href="https://kartonnikitv2d.github.io/mc/MINICRAFT%20sr0.1%20Player%27s%20fear%20(4).html.html"><span class="cube"></span>sr0.1 Player's fear</a>
     <a class="btn new" href="https://kartonnikitv2d.github.io/mc/095thaw.html"><span class="cube"></span>0.95 Thaw</a>
     <a class="btn" href="../mc/4.html"><span class="cube"></span>0.7 Copper Horseman</a>
     <a class="btn" href="../mc/3.html"><span class="cube"></span>0.6 Diamond Cave</a>
     <a class="btn" href="../mc/2.html"><span class="cube"></span>0.3 Iron Age</a>
     <a class="btn" href="../mc/1.html"><span class="cube"></span>0.1 Stone of Happiness</a>
   </nav>
+
+  <section class="news ice">
+    <h2>🧊 Новое в sr0.1 «Player's fear»</h2>
+    <ul>
+      <li><span class="cube"></span>Креативный инвентарь: клик выдаёт стопку ×64</li>
+      <li><span class="cube"></span>Полёт в креативе: два раза пробел</li>
+      <li><span class="cube"></span>Погода в мировых координатах: под крышей сухо</li>
+      <li><span class="cube"></span>Дождь и снег только на поверхности</li>
+      <li><span class="cube"></span>Прокрутка инвентаря, бедрок в креативе</li>
+      <li><span class="cube"></span>20 случайных фразочек в лобби</li>
+    </ul>
+  </section>
 
   <section class="news">
     <h2>🆕 Новое в версии 0.95 «Thaw»</h2>
@@ -243,6 +336,27 @@
   </section>
 
   <footer>© 2026–2027 Проект «MINICRAFT»</footer>
+
+  <script>
+    // Снежинки
+    (function () {
+      var count = 60;
+      for (var i = 0; i < count; i++) {
+        var f = document.createElement("div");
+        f.className = "flake";
+        f.textContent = "❄";
+        var size = 8 + Math.random() * 14;
+        f.style.left = Math.random() * 100 + "vw";
+        f.style.fontSize = size + "px";
+        f.style.opacity = 0.4 + Math.random() * 0.6;
+        f.style.setProperty("--drift", (Math.random() * 160 - 80) + "px");
+        var dur = 7 + Math.random() * 10;
+        f.style.animationDuration = dur + "s";
+        f.style.animationDelay = -Math.random() * dur + "s";
+        document.body.appendChild(f);
+      }
+    })();
+  </script>
 
 </body>
 </html>
