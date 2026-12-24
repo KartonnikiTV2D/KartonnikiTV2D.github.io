@@ -1,45 +1,39 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BLOCLYCRAFT</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
       font-family: "Courier New", "Consolas", monospace;
-      /* Небо -> дёрн -> земля -> камень -> бедрок */
-      background-color: #7ec0ee;
-      background-image:
-        /* пиксельный шум-зерно */
-        radial-gradient(circle at 13% 22%, rgba(0,0,0,.08) 0 2px, transparent 3px),
-        radial-gradient(circle at 63% 48%, rgba(0,0,0,.07) 0 2px, transparent 3px),
-        radial-gradient(circle at 37% 71%, rgba(255,255,255,.06) 0 2px, transparent 3px),
-        /* слои мира */
-        linear-gradient(180deg,
-          #7ec0ee 0%,   #7ec0ee 26%,
-          #6fb3e8 26%,  #6fb3e8 27%,
-          #7dbd4a 27%,  #7dbd4a 31%,
-          #5f9e3c 31%,  #5f9e3c 32%,
-          #8a5a2b 32%,  #8a5a2b 52%,
-          #6e4520 52%,  #6e4520 53%,
-          #8d8d8d 53%,  #8d8d8d 78%,
-          #6f6f6f 78%,  #6f6f6f 79%,
-          #4a4a4a 79%,  #4a4a4a 92%,
-          #2e2e2e 92%,  #1d1d1d 100%);
-      background-size: 70px 70px, 110px 110px, 90px 90px, cover;
-      background-attachment: fixed;
-      image-rendering: pixelated;
-      padding: 40px 20px 60px;
+      background-color: #050308;
+      padding: 0;
       overflow-x: hidden;
     }
 
-    /* Пиксельные облака в небе */
+    /* ===== ЗОНА 1: БЕРЁЗОВАЯ ДЕРЕВНЯ (верх) ===== */
+    .zone-village {
+      position: relative;
+      padding: 40px 20px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background:
+        radial-gradient(circle at 18% 30%, rgba(0,0,0,.05) 0 2px, transparent 3px),
+        radial-gradient(circle at 62% 55%, rgba(0,0,0,.04) 0 2px, transparent 3px),
+        linear-gradient(180deg,
+          #7ec0ee 0%,  #7ec0ee 55%,
+          #96cdf1 72%,
+          #7dbd4a 86%, #7dbd4a 89%,
+          #5f9e3c 89%, #5f9e3c 90%,
+          #8a5a2b 92%, #7a4c24 100%);
+      overflow: hidden;
+    }
+
+    /* Пиксельные облака */
     .cloud {
       position: absolute;
       width: 24px; height: 8px;
@@ -48,19 +42,79 @@
                   -8px 0 0 #ffffff, 24px 0 0 #ffffff,
                   0 8px 0 #e8f2fb, 8px 8px 0 #e8f2fb, 16px 8px 0 #e8f2fb;
       opacity: .9;
+      z-index: 1;
     }
     .cloud.c1 { top: 40px;  left: 8%; }
     .cloud.c2 { top: 90px;  left: 68%; transform: scale(1.4); }
-    .cloud.c3 { top: 140px; left: 40%; transform: scale(.8); }
+    .cloud.c3 { top: 150px; left: 40%; transform: scale(.8); }
 
     /* Пиксельное солнце */
     .sun {
       position: absolute;
-      top: 34px; right: 10%;
+      top: 30px; right: 10%;
       width: 24px; height: 24px;
       background: #ffe94a;
       box-shadow: -8px 0 0 #ffe94a, 8px 0 0 #ffe94a, 0 -8px 0 #ffe94a, 0 8px 0 #ffe94a,
                   -8px -8px 0 #fff3a0, 8px 8px 0 #fff3a0;
+      z-index: 1;
+    }
+
+    /* Берёзы */
+    .birch { position: absolute; bottom: 11%; z-index: 1; }
+    .birch .trunk {
+      width: 12px; height: 110px;
+      margin: 0 auto;
+      background: repeating-linear-gradient(180deg, #f2f2ec 0 14px, #f2f2ec 14px, #2e2e2a 14px, #2e2e2a 18px);
+      border: 2px solid #1a1a1a;
+    }
+    .birch .leaves {
+      width: 56px; height: 44px;
+      background: #6fae40;
+      box-shadow: inset -10px -8px 0 #5f9e3c, inset 8px 6px 0 #8fce5e;
+      border: 2px solid #1a1a1a;
+      margin: 0 auto 4px;
+    }
+    .birch.b1 { left: 5%; }
+    .birch.b2 { right: 7%; bottom: 12%; transform: scale(.85); }
+    .birch.b3 { left: 16%; bottom: 10%; transform: scale(.7); opacity: .95; }
+
+    /* Домики из берёзовых досок */
+    .house { position: absolute; bottom: 11%; z-index: 1; width: 84px; }
+    .house .wall {
+      height: 48px;
+      background: repeating-linear-gradient(180deg, #e8dca8 0 10px, #e8dca8 10px, #d6c88e 10px, #d6c88e 12px);
+      border: 2px solid #1a1a1a;
+      position: relative;
+    }
+    .house .wall::before {
+      content: "";
+      position: absolute;
+      left: 10px; bottom: 8px;
+      width: 14px; height: 14px;
+      background: #7ec0ee;
+      border: 2px solid #1a1a1a;
+    }
+    .house .wall::after {
+      content: "";
+      position: absolute;
+      right: 10px; bottom: 4px;
+      width: 12px; height: 22px;
+      background: #6b4a2a;
+      border: 2px solid #1a1a1a;
+    }
+    .house .roof {
+      width: 0; height: 0;
+      margin: 0 auto;
+      border-left: 48px solid transparent;
+      border-right: 48px solid transparent;
+      border-bottom: 26px solid #5a4632;
+      position: relative; top: 2px;
+    }
+    .house.h1 { right: 20%; }
+    .house.h2 { left: 30%; transform: scale(.85); }
+
+    @media (max-width: 760px) {
+      .birch, .house { display: none; }
     }
 
     .logo {
@@ -163,6 +217,88 @@
       box-shadow: inset -3px -3px 0 #b8d8f0, inset 3px 3px 0 #ffffff;
     }
 
+    /* ===== ЗОНА 2: НИЖНИЙ МИР (середина) ===== */
+    .zone-nether {
+      position: relative;
+      padding: 40px 20px 70px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background:
+        radial-gradient(circle at 14% 22%, rgba(0,0,0,.28) 0 3px, transparent 4px),
+        radial-gradient(circle at 78% 34%, rgba(0,0,0,.25) 0 3px, transparent 4px),
+        radial-gradient(circle at 30% 68%, rgba(255,120,30,.10) 0 34px, transparent 70px),
+        radial-gradient(circle at 88% 80%, rgba(255,120,30,.12) 0 26px, transparent 56px),
+        linear-gradient(180deg,
+          #571d12 0%,  #6b2416 16%,
+          #4a170f 45%, #2e0d09 78%,
+          #160505 100%);
+      overflow: hidden;
+    }
+    /* Незерак по верхнему краю зоны */
+    .zone-nether::before {
+      content: "";
+      display: block;
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 22px;
+      background: repeating-linear-gradient(90deg, #5c2418 0 16px, #4a1c12 16px 32px);
+      border-bottom: 3px solid #1a0a06;
+      box-shadow: 0 -4px 22px rgba(255,110,20,.35) inset;
+    }
+
+    /* ===== ЗОНА 3: КРАЙ (низ) ===== */
+    .zone-end {
+      position: relative;
+      padding: 60px 20px 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background:
+        radial-gradient(circle at 70% 12%, rgba(160,110,255,.10) 0 40px, transparent 90px),
+        linear-gradient(180deg,
+          #1b1030 0%, #150b26 45%,
+          #0b0616 80%, #050308 100%);
+      overflow: hidden;
+    }
+
+    /* Обсидиановые колонны с кристаллами */
+    .end-scene {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      width: min(560px, 92vw);
+      height: 150px;
+      margin-bottom: 30px;
+    }
+    .pillar {
+      width: 30px;
+      background: linear-gradient(90deg, #241a30 0%, #38284a 50%, #1c1426 100%);
+      border: 2px solid #0a0612;
+      position: relative;
+    }
+    .pillar.p1 { height: 120px; }
+    .pillar.p2 { height: 88px; }
+    .pillar.p3 { height: 104px; }
+    .pillar .crystal {
+      position: absolute;
+      top: -18px; left: 50%;
+      transform: translateX(-50%);
+      width: 12px; height: 12px;
+      background: #e08aff;
+      box-shadow: 0 0 12px 3px rgba(224,138,255,.75), -4px 0 0 #b45ae0, 4px 0 0 #b45ae0;
+      border: 2px solid #2a1030;
+    }
+    .pillar .bed {
+      position: absolute;
+      bottom: -10px; left: -8px; right: -8px;
+      height: 10px;
+      background: #2e2e34;
+      border: 2px solid #0a0612;
+    }
+
     .news {
       width: min(560px, 92vw);
       margin-top: 40px;
@@ -208,6 +344,22 @@
       vertical-align: middle;
     }
 
+    /* Блок новостей sr0.2 — деревня на краю: портал и эндштейн */
+    .news.fve {
+      background: linear-gradient(180deg, #43315e 0%, #2a1f44 100%);
+      box-shadow: inset 0 3px 0 #5d4879, inset 0 -4px 0 #1b1430, 0 6px 0 #1a1a1a;
+      border-top: 4px solid #7a4ae0;
+    }
+    .news.fve h2 {
+      color: #c9f08a;
+      text-shadow: 2px 2px 0 #10200c;
+    }
+    .news.fve li { border-bottom: 2px solid #241a3a; }
+    .news.fve .cube {
+      background: #d9e86a;
+      box-shadow: inset -2px -2px 0 #9aa838, inset 2px 2px 0 #f0f8b0;
+    }
+
     /* Блок новостей sr0.1 — ледяная палитра */
     .news.ice {
       background: linear-gradient(180deg, #3a5a78 0%, #2c4560 100%);
@@ -236,124 +388,258 @@
       z-index: 2;
     }
 
-    /* Снежинки */
-    .flake {
-      position: fixed;
-      top: -30px;
+    /* Частицы: снег / угольки / искры Пустоты */
+    .spark { position: absolute; pointer-events: none; z-index: 1; }
+    .spark.snow {
       color: #ffffff;
       text-shadow: 0 0 4px rgba(255,255,255,.6);
-      pointer-events: none;
-      z-index: 1;
-      animation-name: fall;
-      animation-timing-function: linear;
-      animation-iteration-count: infinite;
+      animation: snowdrift linear infinite;
     }
-    @keyframes fall {
-      0%   { transform: translate(0, -10vh) rotate(0deg); }
-      100% { transform: translate(var(--drift), 110vh) rotate(360deg); }
+    @keyframes snowdrift {
+      0%   { transform: translate(0, -14px); opacity: .3; }
+      50%  { opacity: .9; }
+      100% { transform: translate(18px, 46px); opacity: .2; }
+    }
+    .spark.ember {
+      width: 5px; height: 5px;
+      background: #ff9a2a;
+      box-shadow: 0 0 8px 2px rgba(255,140,40,.7);
+      animation: emberup linear infinite;
+    }
+    @keyframes emberup {
+      0%   { transform: translate(0, 26px); opacity: 0; }
+      30%  { opacity: .9; }
+      100% { transform: translate(-14px, -40px); opacity: 0; }
+    }
+    .spark.void {
+      width: 4px; height: 4px;
+      background: #d9a8ff;
+      box-shadow: 0 0 8px 2px rgba(200,140,255,.6);
+      animation: twinkle ease-in-out infinite alternate;
+    }
+    @keyframes twinkle {
+      from { opacity: .15; transform: translate(0, 0); }
+      to   { opacity: .85; transform: translate(6px, -8px); }
     }
 
-    /* Сугробы по нижнему краю */
-    .drifts {
+    /* ===== ГАСТ: летает по сайту и стреляет ===== */
+    .ghast {
       position: fixed;
-      left: 0; right: 0; bottom: 0;
-      height: 26px;
-      z-index: 3;
+      left: 0; top: 0;
+      width: 72px;
+      z-index: 6;
       pointer-events: none;
-      background:
-        radial-gradient(circle at 8%  100%, #ffffff 0 14px, transparent 15px),
-        radial-gradient(circle at 22% 100%, #ffffff 0 18px, transparent 19px),
-        radial-gradient(circle at 37% 100%, #ffffff 0 13px, transparent 14px),
-        radial-gradient(circle at 51% 100%, #ffffff 0 19px, transparent 20px),
-        radial-gradient(circle at 66% 100%, #ffffff 0 14px, transparent 15px),
-        radial-gradient(circle at 81% 100%, #ffffff 0 18px, transparent 19px),
-        radial-gradient(circle at 95% 100%, #ffffff 0 13px, transparent 14px),
-        linear-gradient(180deg, transparent 0 8px, #ffffff 8px);
-      opacity: .92;
+      filter: drop-shadow(0 0 14px rgba(255,255,255,.28));
+      will-change: transform;
     }
-    .drifts::after {
-      content: "";
+    .g-head {
+      width: 72px; height: 60px;
+      background: #f4f4f2;
+      position: relative;
+      box-shadow: inset -6px -6px 0 #d8d8d4, inset 6px 6px 0 #ffffff;
+    }
+    .g-head i { position: absolute; background: #3c3c3c; }
+    .g-head .e1 { left: 14px; top: 18px; width: 10px; height: 14px; }
+    .g-head .e2 { right: 14px; top: 18px; width: 10px; height: 14px; }
+    .g-head .m  { left: 24px; bottom: 10px; width: 24px; height: 8px; }
+    .ghast .tn {
       position: absolute;
-      left: 0; right: 0; bottom: -4px;
-      height: 12px;
-      background:
-        radial-gradient(circle at 15% 100%, #e4f0fa 0 16px, transparent 17px),
-        radial-gradient(circle at 44% 100%, #e4f0fa 0 15px, transparent 16px),
-        radial-gradient(circle at 73% 100%, #e4f0fa 0 17px, transparent 18px),
-        linear-gradient(180deg, transparent 0 4px, #e4f0fa 4px);
+      width: 10px; height: 20px;
+      background: #e6e6e2;
+      top: 58px;
+      transform-origin: top center;
+      animation: tent 2.4s ease-in-out infinite alternate;
+    }
+    .ghast .t1 { left: 6px;  animation-delay: 0s; }
+    .ghast .t2 { left: 24px; animation-delay: .4s; }
+    .ghast .t3 { right: 24px; animation-delay: .8s; }
+    .ghast .t4 { right: 6px; animation-delay: 1.2s; }
+    @keyframes tent {
+      from { transform: rotate(-7deg) scaleY(.9); }
+      to   { transform: rotate(7deg) scaleY(1.1); }
+    }
+
+    .fireball {
+      position: fixed;
+      width: 14px; height: 14px;
+      background: #ffcf4a;
+      box-shadow: 0 0 10px 3px rgba(255,150,40,.8),
+                  4px 0 0 #ff9a2a, -4px 0 0 #ff9a2a,
+                  0 4px 0 #ff9a2a, 0 -4px 0 #ff9a2a;
+      z-index: 5;
+      pointer-events: none;
+      transition: transform 1.5s linear, opacity 1.5s ease-in;
+    }
+    .fireball.boom {
+      width: 36px; height: 36px;
+      background: radial-gradient(circle, #ffffff 0%, #ffd24a 30%, #ff9a2a 55%, transparent 75%);
+      box-shadow: 0 0 22px 8px rgba(255,150,40,.6);
+      opacity: 0;
+      transition: width .35s, height .35s, opacity .45s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ghast, .fireball, .spark { display: none; }
     }
   </style>
 </head>
 <body>
 
-  <div class="cloud c1"></div>
-  <div class="cloud c2"></div>
-  <div class="cloud c3"></div>
-  <div class="sun"></div>
+  <!-- ===== БЕРЁЗОВАЯ ДЕРЕВНЯ ===== -->
+  <div class="zone-village" data-spark="snow">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="sun"></div>
 
-  <div class="drifts"></div>
-   <div class="logo">⛏BLOCLYCRAFT</div>
-  <p class="subtitle">Выбери версию игры</p>
+    <div class="birch b1"><div class="leaves"></div><div class="trunk"></div></div>
+    <div class="birch b2"><div class="leaves"></div><div class="trunk"></div></div>
+    <div class="birch b3"><div class="leaves"></div><div class="trunk"></div></div>
+    <div class="house h1"><div class="roof"></div><div class="wall"></div></div>
+    <div class="house h2"><div class="roof"></div><div class="wall"></div></div>
 
-  <nav class="menu">
-    <a class="btn ice" href="https://kartonnikitv2d.github.io/mc/MINICRAFT sr0.1 Player's fear (4).html"><span class="cube"></span>sr0.1 Player's fear</a>
-    <a class="btn new" href="https://kartonnikitv2d.github.io/mc/095thaw.html"><span class="cube"></span>0.95 Thaw</a>
-    <a class="btn" href="../mc/4.html"><span class="cube"></span>0.7 Copper Horseman</a>
-    <a class="btn" href="../mc/3.html"><span class="cube"></span>0.6 Diamond Cave</a>
-    <a class="btn" href="../mc/2.html"><span class="cube"></span>0.3 Iron Age</a>
-    <a class="btn" href="../mc/1.html"><span class="cube"></span>0.1 Stone of Happiness</a>
-  </nav>
+    <div class="logo">⛏BLOCLYCRAFT</div>
+    <p class="subtitle">Выбери версию игры</p>
 
-  <section class="news ice">
-    <h2>🧊 Новое в sr0.1 «Player's fear»</h2>
-    <ul>
-      <li><span class="cube"></span>Креативный инвентарь: клик выдаёт стопку ×64</li>
-      <li><span class="cube"></span>Полёт в креативе: два раза пробел</li>
-      <li><span class="cube"></span>Погода в мировых координатах: под крышей сухо</li>
-      <li><span class="cube"></span>Дождь и снег только на поверхности</li>
-      <li><span class="cube"></span>Прокрутка инвентаря, бедрок в креативе</li>
-      <li><span class="cube"></span>20 случайных фразочек в лобби</li>
-    </ul>
-  </section>
+    <nav class="menu">
+      <a class="btn new" href="https://kartonnikitv2d.github.io/mc/MINICRAFT%20sr0.2%20From%20Village%20to%20End.html"><span class="cube"></span>sr0.2 From Village to End</a>
+      <a class="btn ice" href="https://kartonnikitv2d.github.io/mc/MINICRAFT sr0.1 Player's fear (4).html"><span class="cube"></span>sr0.1 Player's fear</a>
+      <a class="btn" href="https://kartonnikitv2d.github.io/mc/095thaw.html"><span class="cube"></span>0.95 Thaw</a>
+      <a class="btn" href="../mc/4.html"><span class="cube"></span>0.7 Copper Horseman</a>
+      <a class="btn" href="../mc/3.html"><span class="cube"></span>0.6 Diamond Cave</a>
+      <a class="btn" href="../mc/2.html"><span class="cube"></span>0.3 Iron Age</a>
+      <a class="btn" href="../mc/1.html"><span class="cube"></span>0.1 Stone of Happiness</a>
+    </nav>
 
-  <section class="news">
-    <h2>🆕 Новое в версии 0.95 «Thaw»</h2>
-    <ul>
-      <li><span class="cube"></span>Мир 512×512: континент с реками и озёрами</li>
-      <li><span class="cube"></span>Биомы: тайга, лес, равнина, степь, пляжи</li>
-      <li><span class="cube"></span>Берёза и ель, снег и степные травы</li>
-      <li><span class="cube"></span>Фермерство: пашня, пшеница, морковь, хлеб</li>
-      <li><span class="cube"></span>Вода, ведро и стекло</li>
-      <li><span class="cube"></span>Погода: дождь и снегопад</li>
-      <li><span class="cube"></span>Деревни и жители</li>
-      <li><span class="cube"></span>Мини-карта с точкой игрока</li>
-      <li><span class="cube"></span>Супер-верстак и сундуки</li>
-      <li><span class="cube"></span>Ноутбук и радар: поиск руд</li>
-      <li><span class="cube"></span>Новые инструменты: мотыги, лопаты, мечи</li>
-      <li><span class="cube"></span>Сжатые сейвы и перенос мира из 0.7</li>
-    </ul>
-  </section>
+    <section class="news fve">
+      <h2>⛏ Новое в sr0.2 «From Village to End»</h2>
+      <ul>
+        <li><span class="cube"></span>Бесконечный мир: генерация замкнута по тору</li>
+        <li><span class="cube"></span>Деревни и торговля: жители, дома под биом</li>
+        <li><span class="cube"></span>Незер: крепости и порталы в Край</li>
+        <li><span class="cube"></span>Край: эндерняк, гаст-босс и полоса жизни</li>
+        <li><span class="cube"></span>Чат (клавиша T): /gamemode, /book, /village, /end, /scr</li>
+        <li><span class="cube"></span>Книги: крафт из 2 кож и 2 железных слитков</li>
+        <li><span class="cube"></span>Сложность: Мирная / Лёгкая / Средняя / Сложная</li>
+        <li><span class="cube"></span>Бонусный сундук и настройки мира при создании</li>
+      </ul>
+    </section>
+  </div>
 
-  <footer>© 2026–2027 Проект «MINICRAFT»</footer>
+  <!-- ===== НИЖНИЙ МИР ===== -->
+  <div class="zone-nether" data-spark="ember">
+    <section class="news ice">
+      <h2>🧊 Новое в sr0.1 «Player's fear»</h2>
+      <ul>
+        <li><span class="cube"></span>Креативный инвентарь: клик выдаёт стопку ×64</li>
+        <li><span class="cube"></span>Полёт в креативе: два раза пробел</li>
+        <li><span class="cube"></span>Погода в мировых координатах: под крышей сухо</li>
+        <li><span class="cube"></span>Дождь и снег только на поверхности</li>
+        <li><span class="cube"></span>Прокрутка инвентаря, бедрок в креативе</li>
+        <li><span class="cube"></span>20 случайных фразочек в лобби</li>
+      </ul>
+    </section>
+
+    <section class="news">
+      <h2>🆕 Новое в версии 0.95 «Thaw»</h2>
+      <ul>
+        <li><span class="cube"></span>Мир 512×512: континент с реками и озёрами</li>
+        <li><span class="cube"></span>Биомы: тайга, лес, равнина, степь, пляжи</li>
+        <li><span class="cube"></span>Берёза и ель, снег и степные травы</li>
+        <li><span class="cube"></span>Фермерство: пашня, пшеница, морковь, хлеб</li>
+        <li><span class="cube"></span>Вода, ведро и стекло</li>
+        <li><span class="cube"></span>Погода: дождь и снегопад</li>
+        <li><span class="cube"></span>Деревни и жители</li>
+        <li><span class="cube"></span>Мини-карта с точкой игрока</li>
+        <li><span class="cube"></span>Супер-верстак и сундуки</li>
+        <li><span class="cube"></span>Ноутбук и радар: поиск руд</li>
+        <li><span class="cube"></span>Новые инструменты: мотыги, лопаты, мечи</li>
+        <li><span class="cube"></span>Сжатые сейвы и перенос мира из 0.7</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ===== КРАЙ ===== -->
+  <div class="zone-end" data-spark="void">
+    <div class="end-scene">
+      <div class="pillar p1"><div class="crystal"></div><div class="bed"></div></div>
+      <div class="pillar p2"><div class="crystal"></div><div class="bed"></div></div>
+      <div class="pillar p3"><div class="crystal"></div><div class="bed"></div></div>
+    </div>
+
+    <footer>© 2026–2027 Проект «MINICRAFT»</footer>
+  </div>
 
   <script>
-    // Снежинки
+    // Частицы по зонам: снег в деревне, угольки в Незере, искры в Крае
     (function () {
-      var count = 60;
-      for (var i = 0; i < count; i++) {
-        var f = document.createElement("div");
-        f.className = "flake";
-        f.textContent = "❄";
-        var size = 8 + Math.random() * 14;
-        f.style.left = Math.random() * 100 + "vw";
-        f.style.fontSize = size + "px";
-        f.style.opacity = 0.4 + Math.random() * 0.6;
-        f.style.setProperty("--drift", (Math.random() * 160 - 80) + "px");
-        var dur = 7 + Math.random() * 10;
-        f.style.animationDuration = dur + "s";
-        f.style.animationDelay = -Math.random() * dur + "s";
-        document.body.appendChild(f);
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var zones = document.querySelectorAll('[data-spark]');
+      for (var z = 0; z < zones.length; z++) {
+        var kind = zones[z].getAttribute('data-spark');
+        var n = kind === 'void' ? 40 : 24;
+        for (var i = 0; i < n; i++) {
+          var s = document.createElement('span');
+          s.className = 'spark ' + kind;
+          s.style.left = (Math.random() * 100) + '%';
+          s.style.top = (Math.random() * 96) + '%';
+          if (kind === 'snow') {
+            s.textContent = '❄';
+            s.style.fontSize = (7 + Math.random() * 10) + 'px';
+            s.style.animationDuration = (5 + Math.random() * 8) + 's';
+          } else if (kind === 'ember') {
+            s.style.animationDuration = (2.5 + Math.random() * 4) + 's';
+          } else {
+            s.style.animationDuration = (1.5 + Math.random() * 2.5) + 's';
+          }
+          s.style.animationDelay = (-Math.random() * 6) + 's';
+          zones[z].appendChild(s);
+        }
       }
+    })();
+
+    // Гаст: летает по экрану и изредка стреляет огненными шарами
+    (function () {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var g = document.createElement('div');
+      g.className = 'ghast';
+      g.innerHTML = '<div class="g-head"><i class="e1"></i><i class="e2"></i><i class="m"></i></div>' +
+                    '<i class="tn t1"></i><i class="tn t2"></i><i class="tn t3"></i><i class="tn t4"></i>';
+      document.body.appendChild(g);
+
+      var x = -110, y = 110, vx = 0.55, t = 0, last = Date.now(), cool = 2200;
+
+      function shoot() {
+        var f = document.createElement('div');
+        f.className = 'fireball';
+        f.style.left = (x + 30) + 'px';
+        f.style.top = (y + 52) + 'px';
+        document.body.appendChild(f);
+        var dx = (Math.random() * 0.9 - 0.45) * window.innerWidth;
+        var dy = window.innerHeight * (0.55 + Math.random() * 0.35);
+        setTimeout(function () {
+          f.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+          f.style.opacity = '0.85';
+        }, 40);
+        setTimeout(function () {
+          f.classList.add('boom');
+          setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 500);
+        }, 1500);
+      }
+
+      function loop() {
+        var now = Date.now();
+        var dt = Math.min(50, now - last) / 1000;
+        last = now; t += dt;
+        x += vx * 62 * dt;
+        if (x > window.innerWidth - 90) vx = -Math.abs(vx);
+        if (x < -20) vx = Math.abs(vx);
+        y = 90 + Math.sin(t * 0.7) * 42;
+        g.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+        cool -= dt * 1000;
+        if (cool <= 0) { shoot(); cool = 3800 + Math.random() * 3200; }
+      }
+      setInterval(loop, 33);
     })();
   </script>
 
